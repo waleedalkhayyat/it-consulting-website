@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- EDIT: page title shown in browser tab + Google results -->
+<title>Apex IT Consulting — IT Consulting Services in Bahrain</title>
+<meta name="description" content="Practical IT consulting for businesses in Bahrain and the Gulf: IT strategy, cloud, cybersecurity, networks and managed support." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b1220;
+    --bg-2:#0f1a2e;
+    --panel:#111d33;
+    --panel-2:#15233d;
+    --line:rgba(255,255,255,.08);
+    --text:#e8eef9;
+    --muted:#9fb0cc;
+    --accent:#22d3c5;      /* teal */
+    --accent-2:#3b82f6;    /* blue */
+    --accent-soft:rgba(34,211,197,.12);
+    --radius:16px;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif;line-height:1.15;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .accent{color:var(--accent)}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,18,32,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:10px}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 14px var(--accent)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{color:var(--muted);font-size:.95rem;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:'Space Grotesk',sans-serif;font-weight:600;
+    padding:12px 22px;border-radius:10px;font-size:.95rem;cursor:pointer;border:none;
+    transition:transform .15s ease,box-shadow .2s ease,background .2s ease;white-space:nowrap;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#03131a;box-shadow:0 8px 24px rgba(34,211,197,.25)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(34,211,197,.35)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .nav-cta{display:flex;gap:12px}
+  .menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.6rem;cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:96px 0 80px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(620px 320px at 78% 12%,rgba(59,130,246,.18),transparent 70%),
+      radial-gradient(560px 300px at 12% 88%,rgba(34,211,197,.14),transparent 70%);
+  }
+  .grid-bg{position:absolute;inset:0;z-index:0;opacity:.4;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:46px 46px;mask-image:radial-gradient(circle at 50% 35%,#000,transparent 75%)}
+  .hero-inner{position:relative;z-index:1;max-width:780px}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.82rem;font-weight:600;margin-bottom:26px}
+  .pill .ping{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(34,211,197,.6);animation:ping 1.8s infinite}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,211,197,.5)}70%{box-shadow:0 0 0 9px rgba(34,211,197,0)}100%{box-shadow:0 0 0 0 rgba(34,211,197,0)}}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,3.7rem);font-weight:700;margin-bottom:22px}
+  .hero p.lead{font-size:1.18rem;color:var(--muted);max-width:620px;margin-bottom:34px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:40px;margin-top:54px;flex-wrap:wrap}
+  .hero-stats .s{display:flex;flex-direction:column}
+  .hero-stats .s b{font-family:'Space Grotesk',sans-serif;font-size:1.7rem;color:var(--text)}
+  .hero-stats .s span{color:var(--muted);font-size:.88rem}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:84px 0;position:relative}
+  .eyebrow{color:var(--accent);font-weight:600;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  .section-head{max-width:640px;margin-bottom:52px}
+  .section-head h2{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:700;margin-bottom:16px}
+  .section-head p{color:var(--muted);font-size:1.05rem}
+
+  /* ---------- SERVICES ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{
+    background:linear-gradient(180deg,var(--panel),var(--bg-2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:30px;
+    transition:transform .2s ease,border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-5px);border-color:rgba(34,211,197,.4)}
+  .card .ico{width:50px;height:50px;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px}
+  .card h3{font-size:1.22rem;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.96rem}
+
+  /* ---------- PRICING ---------- */
+  .pricing{background:var(--bg-2)}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .tier{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:34px 30px;display:flex;flex-direction:column;position:relative;
+  }
+  .tier.featured{border-color:var(--accent);box-shadow:0 18px 50px rgba(34,211,197,.14)}
+  .tier .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#03131a;font-family:'Space Grotesk';font-weight:700;font-size:.74rem;padding:6px 16px;border-radius:999px;letter-spacing:.04em}
+  .tier h3{font-size:1.25rem;margin-bottom:6px}
+  .tier .sub{color:var(--muted);font-size:.9rem;margin-bottom:22px;min-height:40px}
+  .tier .price{font-family:'Space Grotesk';font-size:2.4rem;font-weight:700;margin-bottom:4px}
+  .tier .price small{font-size:.9rem;color:var(--muted);font-weight:500}
+  .tier ul{list-style:none;margin:24px 0 28px;display:flex;flex-direction:column;gap:12px}
+  .tier li{display:flex;gap:10px;color:var(--muted);font-size:.95rem;align-items:flex-start}
+  .tier li::before{content:"✓";color:var(--accent);font-weight:700;flex-shrink:0}
+  .tier .btn{width:100%;margin-top:auto}
+
+  /* ---------- PAYMENTS ---------- */
+  .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .pay-card{background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);border-radius:var(--radius);padding:36px}
+  .pay-card h3{font-size:1.4rem;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+  .pay-card .badge{font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);letter-spacing:.05em}
+  .pay-card p{color:var(--muted);margin-bottom:22px;font-size:.97rem}
+  .methods{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+  .chip{border:1px solid var(--line);border-radius:9px;padding:9px 14px;font-size:.85rem;color:var(--text);background:rgba(255,255,255,.03);font-weight:500;display:flex;align-items:center;gap:7px}
+  .pay-note{font-size:.83rem;color:var(--muted);margin-top:16px;line-height:1.5}
+  .settle{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;color:var(--accent);font-weight:600;margin-top:8px}
+
+  /* ---------- PROCESS ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .step{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+  .step .n{font-family:'Space Grotesk';font-size:2rem;font-weight:700;color:var(--accent);opacity:.5;margin-bottom:12px}
+  .step h3{font-size:1.1rem;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:.92rem}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center}
+  .about-grid p{color:var(--muted);margin-bottom:18px;font-size:1.04rem}
+  .about-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:34px}
+  .about-card .k{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+  .about-card .k:last-child{border-bottom:none}
+  .about-card .k span{color:var(--muted)}
+  .about-card .k b{font-family:'Space Grotesk'}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--bg-2)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .contact form{display:flex;flex-direction:column;gap:16px}
+  .contact label{font-size:.85rem;color:var(--muted);font-weight:500;margin-bottom:-8px}
+  .contact input,.contact textarea{
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;
+    color:var(--text);font-family:inherit;font-size:.96rem;width:100%;
+  }
+  .contact input:focus,.contact textarea:focus{outline:none;border-color:var(--accent)}
+  .contact textarea{resize:vertical;min-height:120px}
+  .contact-info .row{display:flex;gap:14px;align-items:flex-start;margin-bottom:24px}
+  .contact-info .row .ico{width:42px;height:42px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}
+  .contact-info .row b{display:block;font-family:'Space Grotesk'}
+  .contact-info .row span{color:var(--muted);font-size:.95rem}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:.9rem}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+
+  /* ---------- REVEAL ANIM ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:900px){
+    .cards,.tiers,.steps,.pay-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    .menu-toggle{display:block}
+    .nav-links.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg-2);padding:20px 24px;border-bottom:1px solid var(--line);gap:18px}
+    .nav-cta .btn-ghost{display:none}
+  }
+  @media(max-width:560px){
+    .steps{grid-template-columns:1fr}
+    .hero-stats{gap:26px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <!-- EDIT: your brand name -->
+    <a href="#" class="brand"><span class="dot"></span>Apex IT Consulting</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#pay">Pay</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">Get a quote</a>
+      <a href="#pay" class="btn btn-primary">Pay invoice</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap hero-inner">
+    <span class="pill"><span class="ping"></span> Available for new projects</span>
+    <!-- EDIT: your headline -->
+    <h1>IT consulting that keeps your business <span class="accent">secure, fast and online.</span></h1>
+    <p class="lead">I help businesses in Bahrain and across the Gulf modernise their IT — from cloud and cybersecurity to networks and day-to-day support. Clear advice, fair pricing, no jargon.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Book a free consultation →</a>
+      <a href="#services" class="btn btn-ghost">Explore services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="s"><b>10+</b><span>Years in IT</span></div>
+      <div class="s"><b>50+</b><span>Projects delivered</span></div>
+      <div class="s"><b>24/7</b><span>Support available</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERVICES ===================== -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">What I do</div>
+      <h2>Services built around your business</h2>
+      <p>Whether you're a startup, an SME or scaling up, I provide the IT expertise you need without the cost of a full in-house team.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="ico">🧭</div><h3>IT Strategy & Consulting</h3><p>Technology roadmaps, vendor selection and budgeting aligned to your business goals.</p></div>
+      <div class="card reveal"><div class="ico">☁️</div><h3>Cloud Solutions</h3><p>Migration to Microsoft 365, Google Workspace, AWS or Azure — plus backup and cost optimisation.</p></div>
+      <div class="card reveal"><div class="ico">🛡️</div><h3>Cybersecurity</h3><p>Security assessments, endpoint protection, email security and staff awareness training.</p></div>
+      <div class="card reveal"><div class="ico">🌐</div><h3>Network & Infrastructure</h3><p>Office networks, Wi-Fi, firewalls, servers and structured cabling, designed to scale.</p></div>
+      <div class="card reveal"><div class="ico">🛠️</div><h3>Managed IT Support</h3><p>Ongoing remote and on-site support so your team stays productive and issues get fixed fast.</p></div>
+      <div class="card reveal"><div class="ico">💻</div><h3>Web & Digital</h3><p>Business websites, domains, email setup and digital tooling to get you online and credible.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Pricing</div>
+      <h2>Simple, transparent packages</h2>
+      <p>Pick a package below and pay securely online, or contact me for a custom quote. Prices are examples — edit them to match your rates.</p>
+    </div>
+    <div class="tiers">
+      <!-- EDIT: package names, prices and features -->
+      <div class="tier reveal">
+        <h3>Consultation</h3>
+        <div class="sub">One-off advisory session</div>
+        <div class="price">BHD 35<small> / hour</small></div>
+        <ul>
+          <li>60-minute expert session</li>
+          <li>IT assessment & recommendations</li>
+          <li>Written summary of next steps</li>
+          <li>Email follow-up included</li>
+        </ul>
+        <a href="#pay" class="btn btn-ghost">Choose & pay</a>
+      </div>
+      <div class="tier featured reveal">
+        <span class="tag">MOST POPULAR</span>
+        <h3>Project</h3>
+        <div class="sub">Fixed-scope delivery</div>
+        <div class="price">From BHD 250</div>
+        <ul>
+          <li>Scoped project (migration, setup, security)</li>
+          <li>Planning, delivery & testing</li>
+          <li>Documentation handover</li>
+          <li>30 days post-project support</li>
+        </ul>
+        <a href="#pay" class="btn btn-primary">Choose & pay</a>
+      </div>
+      <div class="tier reveal">
+        <h3>Retainer</h3>
+        <div class="sub">Ongoing monthly support</div>
+        <div class="price">BHD 180<small> / month</small></div>
+        <ul>
+          <li>Priority remote & on-site support</li>
+          <li>Proactive monitoring & maintenance</li>
+          <li>Monthly review & reporting</li>
+          <li>Discounted project rates</li>
+        </ul>
+        <a href="#pay" class="btn btn-ghost">Choose & pay</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAYMENTS ===================== -->
+<section id="pay">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Payments</div>
+      <h2>Pay securely, your way</h2>
+      <p>Choose how you'd like to pay. Card and Apple Pay are processed by a secure Bahrain payment gateway; crypto is processed through Binance Pay. You'll be taken to a secure checkout page.</p>
+    </div>
+    <div class="pay-grid">
+      <!-- CARD / APPLE PAY  (MyFatoorah / Tap Payments hosted link) -->
+      <div class="pay-card reveal">
+        <h3>💳 Card & Apple Pay <span class="badge">FIAT → BANK</span></h3>
+        <p>Pay by credit card, debit card, Benefit or Apple Pay. Funds settle to my bank account.</p>
+        <div class="methods">
+          <span class="chip">Visa</span>
+          <span class="chip">Mastercard</span>
+          <span class="chip">Benefit</span>
+          <span class="chip">Apple Pay</span>
+        </div>
+        <!-- EDIT: replace href with your MyFatoorah / Tap payment link -->
+        <a href="#" class="btn btn-primary" style="width:100%" data-placeholder="card">Pay by card / Apple Pay →</a>
+        <div class="settle">↳ settles to your bank account</div>
+        <p class="pay-note">Powered by a PCI-compliant gateway. Apple Pay appears automatically on iPhone & Safari at checkout.</p>
+      </div>
+      <!-- CRYPTO  (Binance Pay / NOWPayments link) -->
+      <div class="pay-card reveal">
+        <h3>🪙 Crypto <span class="badge">→ BINANCE / WALLET</span></h3>
+        <p>Pay with USDT, BTC, ETH and more via Binance Pay or a crypto checkout. Funds land in my Binance account or wallet.</p>
+        <div class="methods">
+          <span class="chip">USDT</span>
+          <span class="chip">BTC</span>
+          <span class="chip">ETH</span>
+          <span class="chip">BNB</span>
+        </div>
+        <!-- EDIT: replace href with your Binance Pay / NOWPayments link -->
+        <a href="#" class="btn btn-ghost" style="width:100%" data-placeholder="crypto">Pay with crypto →</a>
+        <div class="settle">↳ settles to your Binance / wallet</div>
+        <p class="pay-note">Crypto payments are usually lower fee. Amounts are quoted in your currency and converted at checkout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROCESS ===================== -->
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">How it works</div>
+      <h2>From first call to done</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h3>Discover</h3><p>A free call to understand your setup, challenges and goals.</p></div>
+      <div class="step reveal"><div class="n">02</div><h3>Plan</h3><p>A clear proposal with scope, timeline and a fixed price.</p></div>
+      <div class="step reveal"><div class="n">03</div><h3>Deliver</h3><p>I do the work, keep you updated, and test everything thoroughly.</p></div>
+      <div class="step reveal"><div class="n">04</div><h3>Support</h3><p>Handover, documentation and ongoing support whenever you need it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="eyebrow">About</div>
+        <h2 style="font-size:clamp(1.8rem,3.6vw,2.5rem);margin-bottom:18px">Your trusted IT partner in Bahrain</h2>
+        <!-- EDIT: your bio -->
+        <p>I'm an independent IT consultant based in Manama, helping businesses across Bahrain and the Gulf get the most out of their technology. With over a decade of hands-on experience, I bridge the gap between business goals and the systems that support them.</p>
+        <p>No oversized invoices, no confusing jargon — just dependable advice and solutions that work. Whether you need a one-off fix or a long-term technology partner, I'm here to help.</p>
+        <a href="#contact" class="btn btn-primary" style="margin-top:10px">Let's talk →</a>
+      </div>
+      <div class="about-card reveal">
+        <div class="k"><span>Based in</span><b>Manama, Bahrain</b></div>
+        <div class="k"><span>Experience</span><b>10+ years</b></div>
+        <div class="k"><span>Specialties</span><b>Cloud · Security · Support</b></div>
+        <div class="k"><span>Languages</span><b>English · Arabic</b></div>
+        <div class="k"><span>Response time</span><b>Within 24 hours</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Contact</div>
+      <h2>Let's get started</h2>
+      <p>Tell me about your project and I'll get back to you within one business day.</p>
+    </div>
+    <div class="contact-grid">
+      <!-- EDIT: replace the Formspree ID (see SETUP). Until then the form will not send. -->
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="reveal">
+        <label for="name">Name</label>
+        <input id="name" type="text" name="name" placeholder="Your name" required />
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" placeholder="you@example.com" required />
+        <label for="msg">How can I help?</label>
+        <textarea id="msg" name="message" placeholder="Describe your project or question..." required></textarea>
+        <button type="submit" class="btn btn-primary">Send message →</button>
+      </form>
+      <div class="contact-info reveal">
+        <!-- EDIT: your real contact details -->
+        <div class="row"><div class="ico">✉️</div><div><b>Email</b><span>hello@yourdomain.com</span></div></div>
+        <div class="row"><div class="ico">📞</div><div><b>Phone / WhatsApp</b><span>+973 0000 0000</span></div></div>
+        <div class="row"><div class="ico">📍</div><div><b>Location</b><span>Manama, Kingdom of Bahrain</span></div></div>
+        <div class="row"><div class="ico">🕒</div><div><b>Hours</b><span>Sun–Thu, 9:00 – 18:00 (AST)</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap foot-inner">
+    <div class="brand" style="font-size:1.05rem"><span class="dot"></span>Apex IT Consulting</div>
+    <div>© <span id="year"></span> Apex IT Consulting · Manama, Bahrain</div>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // mobile menu
+  const toggle=document.getElementById('menuToggle');
+  const links=document.getElementById('navLinks');
+  toggle.addEventListener('click',()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+  // scroll reveal
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // placeholder payment buttons — remove this block once real links are added
+  document.querySelectorAll('[data-placeholder]').forEach(el=>{
+    el.addEventListener('click',ev=>{
+      ev.preventDefault();
+      alert('Setup needed: replace this button\'s link with your live payment link.\n\n• Card / Apple Pay  →  your MyFatoorah or Tap payment link\n• Crypto  →  your Binance Pay or NOWPayments link\n\nSee the SETUP guide for step-by-step instructions.');
+    });
+  });
+</script>
+</body>
+</html>
