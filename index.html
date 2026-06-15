@@ -189,6 +189,26 @@
     .steps{grid-template-columns:1fr}
     .hero-stats{gap:26px}
   }
+
+  /* ---------- CRYPTO MODAL ---------- */
+  .modal-overlay{position:fixed;inset:0;background:rgba(3,8,18,.78);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .modal-overlay.open{display:flex}
+  .modal{background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);border-radius:var(--radius);max-width:440px;width:100%;padding:34px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .modal h3{font-size:1.45rem;margin-bottom:8px}
+  .modal p.sub{color:var(--muted);font-size:.95rem;margin-bottom:24px}
+  .modal label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:8px;font-weight:500}
+  .modal .amount-row{display:flex;align-items:stretch;margin-bottom:18px}
+  .modal .amount-row .cur{display:flex;align-items:center;padding:0 16px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-right:none;border-radius:10px 0 0 10px;font-family:'Space Grotesk';font-weight:600}
+  .modal input{background:var(--panel);border:1px solid var(--line);color:var(--text);font-family:inherit;font-size:1.05rem;width:100%}
+  .modal #cryptoAmount{flex:1;border-radius:0 10px 10px 0;padding:13px 15px}
+  .modal #cryptoRef{border-radius:10px;padding:12px 15px;margin-bottom:20px;font-size:.95rem}
+  .modal input:focus{outline:none;border-color:var(--accent)}
+  .modal .modal-btn{width:100%}
+  .modal .modal-close{position:absolute;top:14px;right:18px;background:none;border:none;color:var(--muted);font-size:1.6rem;cursor:pointer;line-height:1}
+  .modal .modal-close:hover{color:var(--text)}
+  .modal .msg{font-size:.88rem;margin-top:14px;min-height:1.1em}
+  .modal .msg.err{color:#ff8585}
+  .modal .powered{font-size:.78rem;color:var(--muted);text-align:center;margin-top:18px}
 </style>
 </head>
 <body>
@@ -337,8 +357,8 @@
           <span class="chip">ETH</span>
           <span class="chip">BNB</span>
         </div>
-        <!-- EDIT: replace href with your Binance Pay / NOWPayments link -->
-        <a href="#" class="btn btn-ghost" style="width:100%" data-placeholder="crypto">Pay with crypto →</a>
+        <!-- Crypto pay button: opens amount modal, calls Cloudflare Worker (NOWPayments API) -->
+        <button type="button" class="btn btn-ghost" style="width:100%" id="cryptoPayBtn">Pay with crypto →</button>
         <div class="settle">↳ settles to your Binance / wallet</div>
         <p class="pay-note">Crypto payments are usually lower fee. Amounts are quoted in your currency and converted at checkout.</p>
       </div>
@@ -423,6 +443,25 @@
   </div>
 </footer>
 
+<!-- ===================== CRYPTO PAYMENT MODAL ===================== -->
+<div class="modal-overlay" id="cryptoModal" role="dialog" aria-modal="true" aria-labelledby="cryptoModalTitle">
+  <div class="modal">
+    <button type="button" class="modal-close" id="cryptoModalClose" aria-label="Close">×</button>
+    <h3 id="cryptoModalTitle">Pay with crypto</h3>
+    <p class="sub">Enter the amount you'd like to pay. You'll choose your coin — USDT, BTC, ETH and more — on the secure NOWPayments checkout.</p>
+    <label for="cryptoAmount">Amount (USD)</label>
+    <div class="amount-row">
+      <span class="cur">$</span>
+      <input type="number" id="cryptoAmount" min="1" step="0.01" placeholder="100.00" inputmode="decimal" />
+    </div>
+    <label for="cryptoRef">Reference / invoice no. (optional)</label>
+    <input type="text" id="cryptoRef" placeholder="e.g. Invoice 1024, or your name" />
+    <button type="button" class="btn btn-primary modal-btn" id="cryptoSubmit">Continue to secure checkout →</button>
+    <div class="msg" id="cryptoMsg"></div>
+    <div class="powered">🔒 Payments processed securely by NOWPayments</div>
+  </div>
+</div>
+
 <script>
   // year
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -438,6 +477,44 @@
     entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
   },{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ----- Crypto payment (NOWPayments via Cloudflare Worker) -----
+  const CRYPTO_WORKER_URL = "https://nowpayments-pay.waleedw.workers.dev";
+  const cryptoModal = document.getElementById('cryptoModal');
+  const cryptoBtn = document.getElementById('cryptoPayBtn');
+  const cryptoClose = document.getElementById('cryptoModalClose');
+  const cryptoSubmit = document.getElementById('cryptoSubmit');
+  const cryptoAmount = document.getElementById('cryptoAmount');
+  const cryptoRef = document.getElementById('cryptoRef');
+  const cryptoMsg = document.getElementById('cryptoMsg');
+
+  function openCrypto(){ cryptoModal.classList.add('open'); cryptoMsg.textContent=''; setTimeout(()=>cryptoAmount.focus(),60); }
+  function closeCrypto(){ cryptoModal.classList.remove('open'); }
+  if(cryptoBtn) cryptoBtn.addEventListener('click', openCrypto);
+  if(cryptoClose) cryptoClose.addEventListener('click', closeCrypto);
+  if(cryptoModal) cryptoModal.addEventListener('click', e=>{ if(e.target===cryptoModal) closeCrypto(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeCrypto(); });
+
+  if(cryptoSubmit) cryptoSubmit.addEventListener('click', async ()=>{
+    const amount = parseFloat(cryptoAmount.value);
+    cryptoMsg.className='msg';
+    if(!amount || amount<=0){ cryptoMsg.textContent='Please enter a valid amount.'; cryptoMsg.classList.add('err'); return; }
+    cryptoSubmit.disabled=true; const orig=cryptoSubmit.textContent; cryptoSubmit.textContent='Creating secure checkout…';
+    try{
+      const res = await fetch(CRYPTO_WORKER_URL, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ amount: amount, description: (cryptoRef.value || 'IT consulting services') })
+      });
+      const data = await res.json();
+      if(res.ok && data.invoice_url){ window.location.href = data.invoice_url; }
+      else { throw new Error(data.error || 'Could not start the payment.'); }
+    }catch(err){
+      cryptoMsg.textContent = (err && err.message) ? err.message : 'Something went wrong. Please try again.';
+      cryptoMsg.classList.add('err');
+      cryptoSubmit.disabled=false; cryptoSubmit.textContent=orig;
+    }
+  });
 
   // placeholder payment buttons — remove this block once real links are added
   document.querySelectorAll('[data-placeholder]').forEach(el=>{
